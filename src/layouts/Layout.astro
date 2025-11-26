@@ -1,22 +1,54 @@
+---
+import '../styles/global.css';
+export interface Props {
+	title?: string;
+}
+export let title: string = 'Jessan Mojica Portfolio';
+---
+
 <!doctype html>
 <html lang="en">
 	<head>
 		<meta charset="UTF-8" />
-		<meta name="viewport" content="width=device-width" />
+		<meta name="viewport" content="width=device-width, initial-scale=1" />
 		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
 		<meta name="generator" content={Astro.generator} />
-		<title>Astro Basics</title>
+		<meta name="description" content="Jessan Mojica - IT Student Portfolio showcasing network security, web development, and server administration projects" />
+		<meta name="keywords" content="IT, Network Security, Web Development, Portfolio" />
+		<title>{title}</title>
+		<script src="https://cdn.jsdelivr.net/npm/lucide/dist/lucide.min.js" defer></script>
 	</head>
 	<body>
 		<slot />
+
+		<script client:load>
+			function openModal(modalId) {
+				const el = document.getElementById(modalId);
+				if (el) el.style.display = 'block';
+			}
+
+			function closeModal(modalId) {
+				const el = document.getElementById(modalId);
+				if (el) el.style.display = 'none';
+			}
+
+			window.openModal = openModal;
+			window.closeModal = closeModal;
+
+			window.onclick = function (event) {
+				if (event.target && event.target.classList && event.target.classList.contains('modal')) {
+					event.target.style.display = 'none';
+				}
+			};
+
+			// Initialize Lucide icons (replaces <i data-lucide="icon-name"></i> tags)
+			try {
+				if (typeof lucide !== 'undefined' && lucide.replace) {
+					lucide.replace();
+				}
+			} catch (e) {
+				// ignore initialization errors
+			}
+		</script>
 	</body>
 </html>
-
-<style>
-	html,
-	body {
-		margin: 0;
-		width: 100%;
-		height: 100%;
-	}
-</style>
